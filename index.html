@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Search App</title>
+  <meta name="description" content="Search for movies, view details, and save your favorites." />
+
+  <!-- Google Font for a modern cinematic look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============= NAVBAR ============= -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+      <a href="#home" class="navbar__logo">
+        <span class="navbar__logo-icon">🎬</span>
+        <span>Movie<span class="accent">Search</span></span>
+      </a>
+
+      <nav class="navbar__links" id="navLinks">
+        <a href="#home" class="nav-link active" data-view="home">Home</a>
+        <a href="#movies" class="nav-link" data-view="movies">Movies</a>
+        <a href="#favorites" class="nav-link" data-view="favorites">Favorites <span class="fav-count" id="favCount">0</span></a>
+        <a href="#about" class="nav-link" data-view="about">About</a>
+      </nav>
+
+      <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============= HERO / SEARCH SECTION ============= -->
+    <section class="hero" id="home">
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <h1 class="hero__title">Find Your Next Favorite Movie</h1>
+        <p class="hero__subtitle">
+          Search thousands of movies and TV shows, explore details, ratings, cast &amp; more —
+          then save the ones you love to your personal favorites list.
+        </p>
+
+        <form class="search-box" id="searchForm" role="search">
+          <span class="search-box__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-box__input"
+            placeholder="Search for a movie... e.g. Inception"
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearchBtn" class="search-box__clear" title="Clear search" aria-label="Clear search">✕</button>
+          <button type="submit" class="search-box__btn" id="searchBtn">Search</button>
+        </form>
+
+        <div class="popular-searches">
+          <span class="popular-searches__label">Popular:</span>
+          <button class="chip" data-term="Avengers">Avengers</button>
+          <button class="chip" data-term="Inception">Inception</button>
+          <button class="chip" data-term="Interstellar">Interstellar</button>
+          <button class="chip" data-term="Batman">Batman</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= MOVIES / RESULTS SECTION ============= -->
+    <section class="movies-section container" id="movies">
+      <div class="movies-section__header">
+        <h2 class="section-title" id="sectionTitle">Popular Picks</h2>
+        <p class="result-count" id="resultCount"></p>
+      </div>
+
+      <!-- Loading spinner -->
+      <div class="state state--loading" id="loadingState" hidden>
+        <div class="spinner"></div>
+        <p>Fetching movies...</p>
+      </div>
+
+      <!-- Error message -->
+      <div class="state state--error" id="errorState" hidden>
+        <p id="errorMessage">Something went wrong. Please try again.</p>
+      </div>
+
+      <!-- Empty state -->
+      <div class="state state--empty" id="emptyState" hidden>
+        <div class="state__icon">🎞️</div>
+        <h3>No movies found</h3>
+        <p id="emptyMessage">Try searching for a different title.</p>
+      </div>
+
+      <!-- Movie grid -->
+      <div class="movie-grid" id="movieGrid"></div>
+    </section>
+
+    <!-- ============= FAVORITES SECTION ============= -->
+    <section class="movies-section container hidden-section" id="favoritesSection">
+      <div class="movies-section__header">
+        <h2 class="section-title">Your Favorites</h2>
+        <p class="result-count" id="favResultCount"></p>
+      </div>
+
+      <div class="state state--empty" id="favEmptyState" hidden>
+        <div class="state__icon">💔</div>
+        <h3>No favorites yet</h3>
+        <p>Click the heart icon on any movie card to save it here.</p>
+      </div>
+
+      <div class="movie-grid" id="favoritesGrid"></div>
+    </section>
+
+    <!-- ============= ABOUT SECTION ============= -->
+    <section class="about-section hidden-section" id="about">
+      <div class="container about-section__inner">
+        <h2 class="section-title">About Movie Search App</h2>
+        <p>
+          Movie Search App is a demo project built with pure HTML, CSS, and vanilla JavaScript
+          (no frameworks!). It uses the OMDb API to fetch real-world movie data, demonstrating
+          modern ES6+ concepts like <code>async/await</code>, <code>fetch()</code>, destructuring,
+          array methods, and <code>localStorage</code> for persisting favorites across sessions.
+        </p>
+        <div class="about-section__grid">
+          <div class="about-card">
+            <h3>🔍 Powerful Search</h3>
+            <p>Instantly search a huge catalog of movies and TV shows by title.</p>
+          </div>
+          <div class="about-card">
+            <h3>❤️ Favorites</h3>
+            <p>Save movies you love — they persist even after you close the browser.</p>
+          </div>
+          <div class="about-card">
+            <h3>📱 Fully Responsive</h3>
+            <p>Looks and works great on desktop, tablet, and mobile devices.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============= MOVIE DETAILS MODAL ============= -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" id="movieModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" id="modalClose" aria-label="Close details">✕</button>
+      <div class="modal__content" id="modalContent">
+        <!-- Populated dynamically by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification for favorite add/remove -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============= FOOTER ============= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year"></span> Movie<span class="accent">Search</span> App. Built with HTML, CSS &amp; JavaScript. Data by OMDb API.</p>
+    </div>
+  </footer>
+
+  <script src="apps.js"></script>
+</body>
+</html>
